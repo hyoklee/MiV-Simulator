@@ -1416,6 +1416,8 @@ def init_input_cells(env: Env) -> None:
                     for gid, vecstim_tuple in vecstim_iter:
                         if not (env.pc.gid_exists(gid)):
                             continue
+                        if gid not in env.artificial_cells[pop_name]:
+                            continue
 
                         cell = env.artificial_cells[pop_name][gid]
 

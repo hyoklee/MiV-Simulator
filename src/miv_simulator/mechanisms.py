@@ -132,7 +132,7 @@ def compile_and_load(
     """
     rank = comm.rank
     if rank == 0:
-        compiled = compile(directory, output_path, force, recursive, coreneuron)
+        compiled = compile(directory, output_path, force, recursive, coreneuron=coreneuron)
     else:
         compiled = None
     comm.barrier()
