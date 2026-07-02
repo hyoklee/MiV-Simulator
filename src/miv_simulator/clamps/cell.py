@@ -909,7 +909,7 @@ def cell_clamps(
     if results_namespace_id is None:
         results_namespace_id = "Cell Clamp Results"
     comm = MPI.COMM_WORLD
-    np.seterr(all="raise")
+    np.seterr(all="raise", under="ignore")
     params = dict(locals())
     params["config"] = params.pop("config_file")
     env = Env(**params)

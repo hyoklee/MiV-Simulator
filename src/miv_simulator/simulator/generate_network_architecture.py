@@ -210,7 +210,7 @@ def generate_network_architecture(
     rank = comm.rank
     size = comm.size
 
-    np.seterr(all="raise")
+    np.seterr(all="raise", under="ignore")
 
     if io_size == -1:
         io_size = comm.size

@@ -345,7 +345,7 @@ def init_network_objfun(
 
 
 def init_network(comm, subworld_size, kwargs):
-    np.seterr(all="raise")
+    np.seterr(all="raise", under="ignore")
     env = Env(comm=comm, **kwargs)
     compile_and_load(directory=env.mechanisms_path, comm=env.comm)
     network.init(env, subworld_size=subworld_size)

@@ -288,7 +288,7 @@ def main(
     config_logging(verbose)
 
     comm = MPI.COMM_WORLD
-    np.seterr(all="raise")
+    np.seterr(all="raise", under="ignore")
     params = dict(locals())
     params["config"] = params.pop("config_file")
     params["spike_input_namespaces"] = params.get("spike_input_namespace", [])

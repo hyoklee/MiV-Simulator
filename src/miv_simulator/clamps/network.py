@@ -1799,7 +1799,7 @@ def show(
     Show configuration for the specified cell.
     """
 
-    np.seterr(all="raise")
+    np.seterr(all="raise", under="ignore")
 
     verbose = True
     init_params = dict(locals())
@@ -1881,7 +1881,7 @@ def go(
     comm = MPI.COMM_WORLD
     size = comm.Get_size()
     rank = comm.Get_rank()
-    np.seterr(all="raise")
+    np.seterr(all="raise", under="ignore")
     verbose = True
     init_params["verbose"] = verbose
     config_logging(verbose)
@@ -2099,7 +2099,7 @@ def optimize(
     results_file_id = comm.bcast(results_file_id, root=0)
     comm.barrier()
 
-    np.seterr(all="raise")
+    np.seterr(all="raise", under="ignore")
     verbose = True
     cache_queries = True
 

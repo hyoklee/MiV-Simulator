@@ -312,7 +312,7 @@ def get_volume_distances(
                     origin_spec["L"](span_L),
                 ]
             )
-        np.seterr(all="raise")
+        np.seterr(all="raise", under="ignore")
 
         logger.info(
             "Origin coordinates: %f %f %f"

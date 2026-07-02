@@ -55,7 +55,7 @@ class RunNetwork(Component):
         compile_and_load(self.config.mechanisms)
         self.local_directory("data", create=True)
         config_logging(True)
-        np.seterr(all="raise")
+        np.seterr(all="raise", under="ignore")
 
         data_configuration = {
             "Model Name": "simulation",
