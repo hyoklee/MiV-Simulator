@@ -11,6 +11,7 @@ import h5py
 import miv_simulator.utils as utils
 from miv_simulator.env import Env
 from miv_simulator.gapjunctions import generate_gj_connections
+from miv_simulator.mechanisms import compile_and_load
 from miv_simulator.utils.neuron import configure_hoc_env
 from neuroh5.io import (
     read_cell_attributes,
@@ -86,6 +87,13 @@ def main(
 
     env = Env(comm=comm, config=config, template_paths=template_path)
     configure_hoc_env(env)
+
+    # Compile and load NEURON mechanisms before instantiating cell templates.
+    # generate_gj_connections() calls load_cell_template(), whose .hoc does
+    # `insert ch_Navaxonp` etc.; without this the mechanisms are undefined and
+    # NEURON aborts with "hoc_Load_file PoolosPyramidalCell.hoc". Every other
+    # template-instantiating script (run_network, clamps, optimize) does this.
+    compile_and_load(directory=env.mechanisms_path or "./mechanisms", comm=comm)
 
     gj_config = env.gapjunctions
     gj_seed = int(env.model_config["Random Seeds"]["Gap Junctions"])
