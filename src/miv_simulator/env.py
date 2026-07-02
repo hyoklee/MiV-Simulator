@@ -296,6 +296,9 @@ class Env(AbstractEnv):
         # The dataset to use for constructing the network
         if "Dataset Name" in self.model_config:
             self.datasetName = self.model_config["Dataset Name"]
+            # utils/io.py (mkout) reads env.dataset_name; keep both names in
+            # sync since this env.py was restored to the older datasetName API.
+            self.dataset_name = self.datasetName
 
         if rank == 0:
             self.logger.info(f"env.dataset_prefix = {str(self.dataset_prefix)}")
